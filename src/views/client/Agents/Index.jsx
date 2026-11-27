@@ -1,5 +1,6 @@
 'use client';
 
+import AgentTest from '@/components/AgentTest';
 import { route } from '@/lib/route';
 import { useState } from 'react';
 import { Head, Link, router } from '@/lib/page-router';
@@ -20,6 +21,7 @@ const STATUS = {
 export default function AgentsIndex({ agents, stats = [], filters = {}, engines = [] }) {
     const { t } = useTranslation();
     const money = useMoney();
+    const [testing, setTesting] = useState(null);
     const [search, setSearch] = useState(filters.search || '');
     const apply = (e) => { e?.preventDefault(); router.get(route('client.agents.index'), { search, engine: filters.engine }, { preserveState: true, replace: true }); };
     const setEngine = (engine) => router.get(route('client.agents.index'), { search, engine }, { preserveState: true, replace: true });
@@ -85,6 +87,7 @@ export default function AgentsIndex({ agents, stats = [], filters = {}, engines 
                                 </div>
                                 <div className="mt-4 flex gap-2 border-t border-neutral-100 dark:border-ink-800 pt-3">
                                     <Link href={route('client.agents.edit', a.id)} className="inline-flex items-center gap-1 rounded-soft border border-neutral-200 dark:border-ink-700 px-3 py-1.5 text-xs text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-ink-800"><Pencil className="h-3.5 w-3.5" /> Edit</Link>
+                                    <button onClick={() => setTesting(a)} className="rounded-soft bg-brand-600 px-3 py-1.5 text-xs text-white">Test agent</button>
                                     <button onClick={() => remove(a)} className="inline-flex items-center gap-1 rounded-soft border border-neutral-200 dark:border-ink-700 px-3 py-1.5 text-xs text-danger hover:bg-danger/10"><Trash2 className="h-3.5 w-3.5" /> Delete</button>
                                 </div>
                             </div>
@@ -92,6 +95,7 @@ export default function AgentsIndex({ agents, stats = [], filters = {}, engines 
                     </div>
                 )}
             </div>
+            {testing && <AgentTest agent={testing} onClose={() => setTesting(null)} />}
         </ClientLayout>
     );
 }

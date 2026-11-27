@@ -4,6 +4,7 @@ import prisma from '@/lib/prisma';
 import { plain } from '@/lib/serialize';
 
 export const dynamic = 'force-dynamic';
+export const metadata = { title: 'Callora — AI Voice Calling Platform' };
 
 /** GET / — the public landing page. */
 export default async function Page() {

@@ -24,11 +24,15 @@ export function ThemeProvider({ children }) {
     const serverTheme = page.props.theme;
     const hasUser = !!page.props.auth?.user;
 
-    const [theme, setThemeState] = useState(() => {
-        if (typeof window === 'undefined') return serverTheme || 'light';
-        const stored = window.localStorage.getItem(STORAGE_KEY);
-        return getInitialTheme(serverTheme, hasUser, stored);
-    });
+    // Match the server during hydration, then restore the browser preference.
+    const [theme, setThemeState] = useState(serverTheme || 'light');
+    const [ready, setReady] = useState(false);
+    useEffect(() => {
+        let stored = null;
+        try { stored = window.localStorage.getItem(STORAGE_KEY); } catch {}
+        setThemeState(getInitialTheme(serverTheme, hasUser, stored));
+        setReady(true);
+    }, []);
 
     // Sync from server when user is present (e.g. after login or refresh).
     // Don't overwrite when user has an explicit localStorage preference that differs (e.g. just toggled to dark, or admin with no server persistence).
@@ -43,8 +47,8 @@ export function ThemeProvider({ children }) {
 
     // Apply class to <html>
     useEffect(() => {
-        document.documentElement.classList.toggle('dark', theme === 'dark');
-    }, [theme]);
+        if (ready) document.documentElement.classList.toggle('dark', theme === 'dark');
+    }, [theme, ready]);
 
     const setTheme = useCallback((next) => {
         setThemeState((prev) => {

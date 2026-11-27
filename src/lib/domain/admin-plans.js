@@ -1,4 +1,5 @@
 import 'server-only';
+import { CALLING_LIMITS, CALLING_FEATURES, callingPlanAttributes } from '../plan-fields.mjs';
 
 import prisma from '@/lib/prisma';
 import { plain } from '@/lib/serialize';
@@ -22,6 +23,7 @@ export function planToArray(p) {
     }
 
     return plain({
+        ...Object.fromEntries([...Object.keys(CALLING_LIMITS), ...Object.keys(CALLING_FEATURES)].map(key => [key,p[key]])),
         id: p.id,
         name: p.name,
         slug: p.slug,
@@ -48,6 +50,8 @@ export function planToArray(p) {
 
 export function planRules() {
     return {
+        ...Object.fromEntries(Object.keys(CALLING_LIMITS).map(key => [key,['sometimes','nullable','integer','min:0','max:4294967295']])),
+        ...Object.fromEntries(Object.keys(CALLING_FEATURES).map(key => [key,['sometimes','nullable','boolean']])),
         name: ['required', 'string', 'max:255'],
         slug: ['nullable', 'string', 'max:64'],
         description: ['nullable', 'string', 'max:1000'],
@@ -58,7 +62,7 @@ export function planRules() {
         stripe_monthly_id: ['nullable', 'string', 'max:255'],
         stripe_yearly_id: ['nullable', 'string', 'max:255'],
         features: ['nullable', 'array'],
-        limits: ['nullable', 'array'],
+        limits: ['nullable', value => (typeof value === 'object' && !Array.isArray(value)) || 'Plan limits must be an object.'],
         enabled: ['nullable', 'boolean'],
         featured: ['nullable', 'boolean'],
         popular: ['nullable', 'boolean'],
@@ -85,6 +89,7 @@ export function planAttributes(v) {
     const monthly = Number(v.monthly_price_cents ?? 0);
 
     return {
+        ...callingPlanAttributes(v),
         name: v.name,
         slug: v.slug || slugify(v.name),
         description: v.description ?? null,
@@ -105,9 +110,9 @@ export function planAttributes(v) {
         featured: v.featured ?? false,
         popular: v.popular ?? false,
         sort_order: Number(v.sort_order ?? 0),
-        ai_credits: v.ai_credits !== undefined && v.ai_credits !== null ? Number(v.ai_credits) : null,
+        ai_credits: v.ai_credits !== undefined && v.ai_credits !== null ? Number(v.ai_credits) : 0,
         websites_limit:
-            v.websites_limit !== undefined && v.websites_limit !== null ? Number(v.websites_limit) : null,
+            v.websites_limit !== undefined && v.websites_limit !== null ? Number(v.websites_limit) : 1,
         export_enabled: v.export_enabled ?? false,
         custom_domain_enabled: v.custom_domain_enabled ?? false,
         white_label_enabled: v.white_label_enabled ?? false,

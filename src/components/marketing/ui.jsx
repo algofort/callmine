@@ -4,20 +4,20 @@ import { useEffect, useRef, useState } from 'react';
 
 /* Shared motion + primitives for the marketing site. Injected once by MarketingLayout. */
 export const MARKETING_STYLES = `
-:root{--iris:#6d3fea;--iris2:#8a67f2;--signal:#16d9a8}
+:root{--iris:#4f46e5;--iris2:#818cf8;--signal:#14b8a6}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .reveal.on{opacity:1;transform:none}
-.grid-field{background-image:linear-gradient(to right,rgba(12,12,28,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(12,12,28,.05) 1px,transparent 1px);background-size:60px 60px}
+.grid-field{background-image:linear-gradient(to right,rgba(8,15,28,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(8,15,28,.05) 1px,transparent 1px);background-size:60px 60px}
 .dark .grid-field{background-image:linear-gradient(to right,rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,.05) 1px,transparent 1px)}
 .grid-mask{-webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 35%,transparent 100%);mask-image:radial-gradient(ellipse 75% 60% at 50% 0%,#000 35%,transparent 100%)}
 /* fade in below the nav, out toward the content — plus a soft radial vignette so the grid dissolves at the edges */
 .hero-grid-mask{-webkit-mask-image:radial-gradient(120% 90% at 50% 30%,#000 0%,#000 45%,transparent 78%),linear-gradient(to bottom,transparent 0%,#000 16%,#000 60%,transparent 92%);-webkit-mask-composite:source-in;mask-image:radial-gradient(120% 90% at 50% 30%,#000 0%,#000 45%,transparent 78%),linear-gradient(to bottom,transparent 0%,#000 16%,#000 60%,transparent 92%);mask-composite:intersect}
 /* Light-mode atmosphere: ambient mesh canvas, tinted section washes, light beam. Dark reverts. */
-.mk-canvas{background-color:#f6f6fb;background-image:radial-gradient(60rem 42rem at 50% 6%,rgba(109,63,234,.10),transparent 60%),radial-gradient(40rem 32rem at 100% 12%,rgba(22,217,168,.08),transparent 55%),radial-gradient(46rem 40rem at -6% 34%,rgba(138,103,242,.07),transparent 55%),radial-gradient(40rem 40rem at 100% 92%,rgba(79,176,255,.06),transparent 55%)}
-.dark .mk-canvas{background-color:#0c0c1c;background-image:none}
-.mk-wash{background-color:#f0f0f8;background-image:linear-gradient(180deg,rgba(109,63,234,.06),rgba(240,240,248,0) 55%),linear-gradient(0deg,rgba(22,217,168,.04),rgba(240,240,248,0) 45%)}
+.mk-canvas{background-color:#f7fafc;background-image:radial-gradient(60rem 42rem at 50% 6%,rgba(79,70,229,.10),transparent 60%),radial-gradient(40rem 32rem at 100% 12%,rgba(20,184,166,.08),transparent 55%),radial-gradient(46rem 40rem at -6% 34%,rgba(129,140,248,.07),transparent 55%),radial-gradient(40rem 40rem at 100% 92%,rgba(79,176,255,.06),transparent 55%)}
+.dark .mk-canvas{background-color:#080f1c;background-image:none}
+.mk-wash{background-color:#eef4f8;background-image:linear-gradient(180deg,rgba(79,70,229,.06),rgba(238,244,248,0) 55%),linear-gradient(0deg,rgba(20,184,166,.04),rgba(238,244,248,0) 45%)}
 .dark .mk-wash{background-color:rgba(255,255,255,.015);background-image:none}
-.mk-beam{background:conic-gradient(from 128deg at 50% -2%,transparent 0deg,rgba(109,63,234,.12) 42deg,rgba(22,217,168,.09) 74deg,transparent 116deg)}
+.mk-beam{background:conic-gradient(from 128deg at 50% -2%,transparent 0deg,rgba(79,70,229,.12) 42deg,rgba(20,184,166,.09) 74deg,transparent 116deg)}
 .dark .mk-beam{background:none}
 .mk-card-lift{box-shadow:0 1px 2px rgba(16,24,40,.04),0 18px 40px -20px rgba(16,24,40,.16)}
 .dark .mk-card-lift{box-shadow:none}

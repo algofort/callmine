@@ -144,7 +144,7 @@ export default function PlanForm({
             {/* Plan Limits */}
             <section>
                 <h4 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 mb-3">Plan Limits</h4>
-                <PlanLimits limits={data.limits} onChange={(limits) => setData('limits', limits)} />
+                <PlanLimits values={data} onChange={setData} errors={errors} />
             </section>
 
             {/* Feature List */}

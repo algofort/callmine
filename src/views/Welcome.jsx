@@ -43,7 +43,7 @@ function CallConsole() {
                 <p className="font-mono text-[10px] uppercase tracking-widest text-neutral-500">Outcome</p>
                 <p className="text-sm font-semibold text-white">+1 qualified lead</p>
             </div>
-            <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-ink-900 shadow-[0_40px_120px_-30px_rgba(109,63,234,0.5)]">
+            <div className="relative overflow-hidden rounded-[26px] border border-white/10 bg-ink-900 shadow-[0_40px_120px_-30px_rgba(79,70,229,0.5)]">
                 <div className="h-px w-full bg-gradient-to-r from-transparent via-brand-400/60 to-transparent" />
                 <div className="p-5 sm:p-6">
                     <div className="flex items-center justify-between">
@@ -293,7 +293,7 @@ function FaqPreview() {
 export default function Welcome() {
     const page = usePage().props;
     const user = page?.auth?.user;
-    const brand = page?.branding?.system_title || 'CallMineAI';
+    const brand = 'Callora';
     const primaryHref = user ? route('client.dashboard') : route('register');
     const primaryLabel = user ? 'Go to dashboard' : 'Start calling free';
     const [annual, setAnnual] = useState(false);
@@ -426,7 +426,7 @@ export default function Welcome() {
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <Reveal className="mx-auto max-w-2xl text-center"><SectionHead center eyebrow="Inside the product" title="A dashboard your whole team will actually use." /></Reveal>
                     <Reveal delay={120}>
-                        <div className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-ink-900/90 shadow-[0_40px_120px_-40px_rgba(109,63,234,0.5)]">
+                        <div className="relative mx-auto mt-12 max-w-5xl overflow-hidden rounded-2xl border border-white/10 bg-ink-900/90 shadow-[0_40px_120px_-40px_rgba(79,70,229,0.5)]">
                             <div className="flex items-center gap-2 border-b border-white/10 bg-ink-950/60 px-4 py-3">
                                 <span className="h-3 w-3 rounded-full bg-hot/70" /><span className="h-3 w-3 rounded-full bg-warm/70" /><span className="h-3 w-3 rounded-full bg-signal-500/70" />
                                 <span className="ml-3 font-mono text-[11px] text-neutral-500">app / dashboard</span>
@@ -651,7 +651,7 @@ export default function Welcome() {
                     <div className="mx-auto mt-12 grid max-w-5xl items-start gap-5 lg:grid-cols-3">
                         {PLANS.map((p, i) => (
                             <Reveal key={p.name} delay={i * 100}>
-                                <div className={`relative flex h-full flex-col rounded-3xl border p-7 ${p.highlight ? 'border-brand-500/50 bg-gradient-to-b from-brand-500/[0.06] to-white shadow-[0_30px_80px_-30px_rgba(109,63,234,0.35)] dark:from-brand-500/10 dark:to-ink-900/60 dark:shadow-[0_30px_80px_-30px_rgba(109,63,234,0.6)]' : `${CARD}`}`}>
+                                <div className={`relative flex h-full flex-col rounded-3xl border p-7 ${p.highlight ? 'border-brand-500/50 bg-gradient-to-b from-brand-500/[0.06] to-white shadow-[0_30px_80px_-30px_rgba(79,70,229,0.35)] dark:from-brand-500/10 dark:to-ink-900/60 dark:shadow-[0_30px_80px_-30px_rgba(79,70,229,0.6)]' : `${CARD}`}`}>
                                     {p.highlight && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-500 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-white">Most popular</span>}
                                     <p className="font-display text-lg font-semibold text-neutral-900 dark:text-white">{p.name}</p>
                                     <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{p.blurb}</p>

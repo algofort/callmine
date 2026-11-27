@@ -195,11 +195,12 @@ export async function syncVoices() {
             updated_at: new Date(),
         };
 
-        await prisma.voice.upsert({
-            where: { external_id },
-            create: { external_id, ...data, created_at: new Date() },
-            update: data,
-        });
+        const existing = await prisma.voice.findFirst({ where: { external_id } });
+        if (existing) {
+            await prisma.voice.update({ where: { id: existing.id }, data });
+        } else {
+            await prisma.voice.create({ data: { external_id, ...data, created_at: new Date() } });
+        }
         synced++;
     }
 

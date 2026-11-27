@@ -6,7 +6,7 @@ import { Head, Link, usePage } from '@/lib/page-router';
 import { Menu, X, PhoneCall, Twitter, Linkedin, Github, Youtube, Mail, ArrowRight } from 'lucide-react';
 import { MARKETING_STYLES } from '@/components/marketing/ui';
 import ThemeToggle from '@/components/ThemeToggle';
-import BrandMark, { BrandName } from '@/components/BrandMark';
+import CalloraLogo from '@/components/CalloraLogo';
 
 const NAV = [
     ['Features', '/#features'],
@@ -18,7 +18,7 @@ const NAV = [
 export default function MarketingLayout({ children, title, description, schema, canonical }) {
     const page = usePage().props;
     const user = page?.auth?.user;
-    const brand = page?.branding?.system_title || page?.branding?.company_name || 'CallMineAI';
+    const brand = 'Callora';
     const desc = description || 'AI voice agents that call, hold real conversations, qualify leads Hot/Warm/Cold and sync them to your CRM — with a full multi-tenant admin, billing and API. Self-hosted, developer-friendly.';
 
     const [scrolled, setScrolled] = useState(false);
@@ -55,15 +55,13 @@ export default function MarketingLayout({ children, title, description, schema, 
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-brand-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">Skip to content</a>
 
             {/* Top scrim: keeps nav legible over the ambient background while preserving the gradient below */}
-            <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-[#f6f6fb] via-[#f6f6fb]/70 to-transparent dark:from-ink-950 dark:via-ink-950/70" aria-hidden="true" />
+            <div className="pointer-events-none fixed inset-x-0 top-0 z-30 h-28 bg-gradient-to-b from-[#f7fafc] via-[#f7fafc]/70 to-transparent dark:from-ink-950 dark:via-ink-950/70" aria-hidden="true" />
 
             {/* Nav */}
             <header className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${scrolled ? 'border-b border-neutral-200 dark:border-white/10 bg-white/80 dark:bg-ink-950/80 backdrop-blur-xl' : 'border-b border-transparent'}`}>
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
                     <Link href={route('home')} className="flex items-center gap-1" aria-label={brand}>
-                        <BrandMark variant="light" className="h-9 w-9 dark:hidden" />
-                        <BrandMark variant="dark" className="hidden h-9 w-9 dark:block" />
-                        <span className="font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-white"><BrandName brand={brand} /></span>
+                        <CalloraLogo />
                     </Link>
 
                     <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
@@ -74,11 +72,11 @@ export default function MarketingLayout({ children, title, description, schema, 
                     <div className="flex items-center gap-2">
                         <ThemeToggle />
                         {user ? (
-                            <Link href={route('client.dashboard')} className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-neutral-800 dark:bg-white dark:text-ink-950 dark:hover:bg-neutral-200">Dashboard</Link>
+                            <Link href={route('client.dashboard')} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-700 dark:bg-brand-300 dark:text-ink-950 dark:hover:bg-brand-200">Dashboard</Link>
                         ) : (
                             <>
                                 <Link href={route('login')} className="hidden rounded-lg px-3 py-2 text-sm font-medium text-neutral-700 dark:text-neutral-300 transition hover:text-neutral-900 dark:hover:text-white sm:inline-flex">Log in</Link>
-                                <Link href={route('register')} className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-neutral-800 dark:bg-white dark:text-ink-950 dark:hover:bg-neutral-200">Get started</Link>
+                                <Link href={route('register')} className="rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-lg transition hover:bg-brand-700 dark:bg-brand-300 dark:text-ink-950 dark:hover:bg-brand-200">Get started</Link>
                             </>
                         )}
                         <button onClick={() => setMenu((v) => !v)} className="rounded-lg p-2 text-neutral-700 dark:text-neutral-300 md:hidden" aria-label="Toggle menu" aria-expanded={menu}>{menu ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}</button>
@@ -106,9 +104,7 @@ export default function MarketingLayout({ children, title, description, schema, 
                         {/* brand + newsletter */}
                         <div>
                             <div className="flex items-center gap-1">
-                                <BrandMark variant="light" className="h-9 w-9 dark:hidden" />
-                                <BrandMark variant="dark" className="hidden h-9 w-9 dark:block" />
-                                <span className="font-display text-lg font-bold tracking-tight text-neutral-900 dark:text-white"><BrandName brand={brand} /></span>
+                                <CalloraLogo />
                             </div>
                             <p className="mt-4 max-w-xs text-sm text-neutral-500">AI voice agents that call, qualify and score your leads — a complete, self-hosted, multi-tenant calling platform.</p>
                             <form onSubmit={(e) => { e.preventDefault(); setSubscribed(true); }} className="mt-6 max-w-xs">

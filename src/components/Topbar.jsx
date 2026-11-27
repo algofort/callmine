@@ -5,7 +5,7 @@ import { Link, router, usePage } from '@/lib/page-router';
 import { Bell, BadgeCheck } from 'lucide-react';
 import DemoBadge from '@/components/DemoBadge';
 import { useTranslation } from 'react-i18next';
-import ApplicationLogo from '@/components/ApplicationLogo';
+import CalloraLogo from '@/components/CalloraLogo';
 import { Dropdown } from '@/components/ui';
 import { useTheme } from '@/context/ThemeContext';
 import { useLocale } from '@/hooks/useLocale';
@@ -90,7 +90,7 @@ export default function Topbar({
             <div className="flex min-w-0 flex-1 items-center gap-4">
                 {showLogo && (
                     <Link href={logoHref} className="shrink-0">
-                        <ApplicationLogo className="h-8 w-8" />
+                        <CalloraLogo />
                     </Link>
                 )}
                 {title && (

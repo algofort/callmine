@@ -1,4 +1,6 @@
-# CallMineAI — Next.js port
+# Callora — customized CallMineAI Next.js port
+
+Operations and configuration: see [Callora operations guide](docs/CALLORA-OPERATIONS.md).
 
 Deployment preparation: see [Contabo VPS handoff](deploy/CONTABO.md).
 Production templates are in `deploy/`; copy and customize them on the server.

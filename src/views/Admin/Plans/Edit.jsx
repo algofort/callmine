@@ -1,5 +1,6 @@
 'use client';
 
+import PlanLimits from './PlanLimits';
 import { route } from '@/lib/route';
 import AdminLayout from '@/layouts/AdminLayout';
 import { Button, Card, Input } from '@/components/ui';
@@ -31,6 +32,7 @@ export default function AdminPlansEdit({ plan }) {
                             <label className="flex items-center gap-2 text-neutral-900 dark:text-neutral-100"><input type="checkbox" checked={data.export_enabled ?? false} onChange={(e) => setData('export_enabled', e.target.checked)} className="rounded border-neutral-300 dark:border-neutral-600 text-brand-500" /><span className="text-sm">Export enabled</span></label>
                             <label className="flex items-center gap-2 text-neutral-900 dark:text-neutral-100"><input type="checkbox" checked={data.custom_domain_enabled ?? false} onChange={(e) => setData('custom_domain_enabled', e.target.checked)} className="rounded border-neutral-300 dark:border-neutral-600 text-brand-500" /><span className="text-sm">Custom domain enabled</span></label>
                             <label className="flex items-center gap-2 text-neutral-900 dark:text-neutral-100"><input type="checkbox" checked={data.white_label_enabled ?? false} onChange={(e) => setData('white_label_enabled', e.target.checked)} className="rounded border-neutral-300 dark:border-neutral-600 text-brand-500" /><span className="text-sm">White label enabled</span></label>
+                            <PlanLimits values={data} onChange={setData} />
                             <Button type="submit" variant="primary" disabled={processing}>Save</Button>
                         </Card.Body>
                     </Card>
